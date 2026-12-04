@@ -12,7 +12,7 @@ Aethermind 2026 (BUCC) · **Category 2.1 Agriculture** · **SDG Targets 2.3 and 
 > **December 11, 2026, 12:00 PM**. Every diagnosis, forecast, alert and KPI in the mockup is
 > hard-coded **sample data**, and the diagnosis result is a scripted animation.
 
-- **Live mockup:** _add Vercel link_
+- **Live mockup:** https://krishibondhu-alpha.vercel.app
 - **Pitch deck (PDF):** _add Google Drive link_
 - **Video pitch:** _add YouTube link_
 
