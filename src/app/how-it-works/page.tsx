@@ -64,9 +64,20 @@ export default function HowItWorks() {
         <img src="/photos/paddy-gaibandha.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-forest-900/85" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-6 sm:px-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-forest-100 hover:text-white">
-            <ArrowLeft className="h-4 w-4" /> Demo hub
-          </Link>
+          <nav aria-label="Main" className="flex flex-wrap items-center gap-x-1 gap-y-2 text-sm">
+            <Link href="/" className="mr-3 inline-flex items-center gap-2 text-forest-100 hover:text-white">
+              <ArrowLeft className="h-4 w-4" /> Demo hub
+            </Link>
+            {[
+              { href: "/app/", label: "Farmer app" },
+              { href: "/dealer/", label: "Dealer" },
+              { href: "/officer/", label: "Officer / NGO" },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} className="rounded-full px-3 py-1 text-forest-100 ring-1 ring-white/20 hover:bg-white/10 hover:text-white">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
           <h1 className="mt-6 text-4xl font-bold">How KrishiBondhu works</h1>
           <p className="mt-2 max-w-2xl text-forest-100">
             The planned architecture, what makes it more than an AI wrapper, and how the team builds it during the official 10-day build

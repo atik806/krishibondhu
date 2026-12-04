@@ -67,13 +67,25 @@ export default function Hub() {
         <div className="absolute inset-0 bg-gradient-to-r from-forest-900 via-forest-900/90 to-forest-900/55" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-forest-900/80 to-transparent" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-6 sm:px-8">
-          <nav className="flex items-center justify-between">
+          <nav aria-label="Main" className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-2 font-bold">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-paddy-500 text-forest-900"><Sprout className="h-5 w-5" /></span>
               KrishiBondhu
             </span>
             <div className="flex items-center gap-3">
-              <Link href="/how-it-works/" className="hidden text-sm text-forest-100 hover:text-white sm:inline">{L("কীভাবে কাজ করে", "How it works")}</Link>
+              <div className="hidden items-center gap-1 text-sm md:flex">
+                {[
+                  { href: "/app/", bn: "কৃষক অ্যাপ", en: "Farmer app" },
+                  { href: "/dealer/", bn: "ডিলার", en: "Dealer" },
+                  { href: "/officer/", bn: "কর্মকর্তা / এনজিও", en: "Officer / NGO" },
+                  { href: "/how-it-works/", bn: "কীভাবে কাজ করে", en: "How it works" },
+                ].map((l) => (
+                  <Link key={l.href} href={l.href} className="rounded-full px-3 py-1.5 text-forest-100 hover:bg-white/10 hover:text-white">
+                    {L(l.bn, l.en)}
+                  </Link>
+                ))}
+              </div>
+              <Link href="/how-it-works/" className="text-sm text-forest-100 hover:text-white md:hidden">{L("কীভাবে কাজ করে", "How it works")}</Link>
               <LangToggle tone="dark" />
             </div>
           </nav>
