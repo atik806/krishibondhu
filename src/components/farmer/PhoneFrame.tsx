@@ -56,7 +56,10 @@ export function PhoneFrame({ children }: { children: React.ReactNode }) {
       >
         {/* status bar */}
         <div className="flex h-7 shrink-0 items-center justify-between bg-forest-700 px-5 text-[11px] font-medium text-white/90">
-          <span>9:41</span>
+          <span className="hidden md:inline">9:41</span>
+          <Link href="/" className="-ml-1 flex items-center gap-1 rounded-full px-1.5 py-0.5 hover:bg-white/10 md:hidden">
+            <ArrowLeft className="h-3 w-3" aria-hidden /> {L("ডেমো হাব", "Demo hub")}
+          </Link>
           <span className="hidden h-5 w-24 rounded-full bg-[#0b1a10] md:block" aria-hidden />
           <span className="flex items-center gap-1">
             <WifiOff className="h-3 w-3" aria-hidden /> {L("অফলাইন", "Offline")}
