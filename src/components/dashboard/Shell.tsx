@@ -6,10 +6,10 @@ import { LayoutDashboard, Store, Map, Smartphone, Cpu, Sprout, LogOut } from "lu
 import { cx, SampleBadge } from "@/components/ui";
 
 const LINKS = [
-  { href: "/officer/", icon: Map, label: "Officer / NGO" },
-  { href: "/dealer/", icon: Store, label: "Dealer Pro" },
-  { href: "/app/", icon: Smartphone, label: "Farmer app" },
-  { href: "/how-it-works/", icon: Cpu, label: "How it works" },
+  { href: "/officer/", icon: Map, label: "Officer / NGO", short: "Officer" },
+  { href: "/dealer/", icon: Store, label: "Dealer Pro", short: "Dealer" },
+  { href: "/app/", icon: Smartphone, label: "Farmer app", short: "Farmer" },
+  { href: "/how-it-works/", icon: Cpu, label: "How it works", short: "How" },
 ];
 
 export function DashboardShell({
@@ -31,11 +31,11 @@ export function DashboardShell({
   return (
     <div className="min-h-dvh bg-[#f3f1e8] pb-[var(--tour-h,0px)] lg:flex">
       <aside className="sticky top-0 z-20 flex items-center gap-2 bg-forest-900 px-4 py-3 text-white lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:items-stretch lg:gap-1 lg:px-3 lg:py-5">
-        <Link href="/" className="flex items-center gap-2 px-2 lg:mb-6">
+        <Link href="/" aria-label="KrishiBondhu demo hub" className="flex shrink-0 items-center gap-2 px-1 sm:px-2 lg:mb-6">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-paddy-500 text-forest-900">
             <Sprout className="h-5 w-5" />
           </span>
-          <span className="leading-tight">
+          <span className="hidden leading-tight sm:block">
             <span className="block font-bold">KrishiBondhu</span>
             <span lang="bn" className="block text-xs text-paddy-300">কৃষিবন্ধু</span>
           </span>
@@ -48,12 +48,15 @@ export function DashboardShell({
                 key={l.href}
                 href={l.href}
                 aria-current={active ? "page" : undefined}
+                aria-label={l.label}
+                title={l.label}
                 className={cx(
-                  "flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition",
+                  "flex shrink-0 flex-col items-center gap-0.5 rounded-xl px-2.5 py-1.5 text-[10px] font-medium transition sm:flex-row sm:gap-2.5 sm:px-3 sm:py-2 sm:text-sm",
                   active ? "bg-white/15 text-white" : "text-forest-100 hover:bg-white/10",
                 )}
               >
                 <l.icon className="h-4 w-4" />
+                <span className="sm:hidden" aria-hidden>{l.short}</span>
                 <span className="hidden sm:inline">{l.label}</span>
               </Link>
             );
